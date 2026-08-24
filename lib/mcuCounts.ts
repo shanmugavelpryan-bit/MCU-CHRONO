@@ -1,0 +1,1 @@
+export const MCU_MEDIA_TOTAL = 99;
