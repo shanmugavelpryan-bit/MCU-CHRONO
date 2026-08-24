@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MCU-CHRONO 🎬
 
-## Getting Started
+A modern web application to track and explore the complete watching order of the Marvel Cinematic Universe (MCU), featuring authentication and watchlist management powered by Supabase.
 
-First, run the development server:
+## 🚀 Features
+
+- **Chronological & Release Timelines**: Explore MCU movies and shows in accurate chronological order.
+- **Watchlist & Progress Tracking**: Keep track of watched movies and personal progress.
+- **User Authentication**: Secure login and profiles powered by Supabase Auth.
+- **Fast & Responsive UI**: Built with Next.js 15+ (App Router) and optimized for all screen sizes.
+
+---
+
+## 🛠️ Environment Variables Setup
+
+This project requires Supabase for backend authentication and database storage.
+
+> **Important**: Do not commit your `.env.local` file containing your actual keys to version control.
+
+1. Duplicate the example environment file:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. Open `.env.local` and fill in your Supabase project credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+   ```
+
+You can obtain these keys from your **[Supabase Dashboard](https://supabase.com/dashboard)** under **Project Settings > API**.
+
+---
+
+## 💻 Getting Started
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📦 Building for Production
+
+To build the application for deployment:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+When deploying to platforms like **Vercel**, ensure you add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to your project's Environment Variables settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the [MIT License](LICENSE).
