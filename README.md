@@ -31,6 +31,29 @@ You can obtain these keys from your **[Supabase Dashboard](https://supabase.com/
 
 ---
 
+## 🌐 Deploying to Vercel & Supabase URL Configuration
+
+When deploying the app to Vercel (or any production host), follow these essential steps to ensure authentication works seamlessly:
+
+### 1. Add Environment Variables in Vercel
+In your Vercel Project Settings > **Environment Variables**, add:
+- `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase Project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase Anon Key
+
+### 2. Configure Supabase Redirect URLs
+In your **[Supabase Dashboard](https://supabase.com/dashboard)**:
+1. Go to **Authentication** > **URL Configuration**.
+2. Set **Site URL** to your production domain (e.g. `https://mcu-chrono.vercel.app` or `http://localhost:3000` for local dev).
+3. Under **Redirect URLs**, add:
+   - `http://localhost:3000/**` (for local development)
+   - `https://<your-vercel-domain>.vercel.app/**` (e.g. `https://mcu-chrono.vercel.app/**`)
+   - `https://<your-vercel-domain>.vercel.app/auth/callback`
+   - `https://*.vercel.app/**` (optional, for Vercel preview deployments)
+
+> **Note**: If your Vercel URL is not added to Supabase Redirect URLs, Supabase will fall back to redirecting to `localhost:3000`, causing a `localhost refused to connect` error.
+
+---
+
 ## 💻 Getting Started
 
 1. **Install dependencies:**
@@ -49,13 +72,11 @@ You can obtain these keys from your **[Supabase Dashboard](https://supabase.com/
 
 ## 📦 Building for Production
 
-To build the application for deployment:
+To test the build locally before deploying:
 
 ```bash
 npm run build
 ```
-
-When deploying to platforms like **Vercel**, ensure you add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to your project's Environment Variables settings.
 
 ---
 

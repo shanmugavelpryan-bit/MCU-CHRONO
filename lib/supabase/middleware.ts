@@ -1,8 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-// 1. Define the middleware function
-export async function middleware(request: NextRequest) {
+export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -35,18 +34,12 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Refresh auth session token automatically
+  // IMPORTANT: Do not run code between createServerClient and
+  // supabase.auth.getUser(). A simple mistake could make it very hard to debug
+  // issues with users being randomly logged out.
   await supabase.auth.getUser();
 
   return supabaseResponse;
 }
 
-// 2. Add a default export to satisfy Next.js requirements
-export default middleware;
-
-// 3. Matcher config
-export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-  ],
-};
+export default updateSession;

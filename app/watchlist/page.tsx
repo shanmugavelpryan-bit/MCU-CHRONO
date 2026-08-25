@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/client';
+import { createClient, getAuthRedirectUrl } from '@/lib/supabase/client';
 import MovieCard from '@/components/MovieCard';
 import { User } from '@supabase/supabase-js';
 import { Film, LogIn, ChevronRight } from 'lucide-react';
@@ -67,7 +67,7 @@ export default function WatchlistPage() {
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: getAuthRedirectUrl('/auth/callback'),
       },
     });
   };
